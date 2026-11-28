@@ -1,10 +1,10 @@
 export function Pill({ children, active = false }) {
   return (
     <span
-      className={`cursor-default rounded-full border-[1.5px] px-3 py-1 text-[0.8rem] font-medium transition-colors ${
+      className={`cursor-default rounded-full border px-3 py-1 text-[0.8rem] font-medium transition-colors ${
         active
-          ? 'border-navy bg-navy-tint text-navy'
-          : 'border-line bg-white text-ink hover:border-navy hover:bg-navy-tint hover:text-navy'
+          ? 'border-navy/40 bg-navy-tint text-navy'
+          : 'border-line bg-surface text-ink backdrop-blur-sm hover:border-navy/50 hover:bg-navy-tint hover:text-navy'
       }`}
     >
       {children}
@@ -14,7 +14,7 @@ export function Pill({ children, active = false }) {
 
 export function StackTag({ children }) {
   return (
-    <span className="rounded border border-[#d0d8f0] bg-navy-tint px-2 py-0.5 font-mono text-[0.68rem] font-medium text-navy">
+    <span className="rounded-md border border-navy/20 bg-navy-tint px-2 py-0.5 font-mono text-[0.68rem] font-medium text-navy">
       {children}
     </span>
   )

@@ -1,7 +1,7 @@
-import Section from './Section'
-import Reveal from './Reveal'
-import { Pill } from './Tag'
-import { skills } from '../data'
+import Section from '../../components/ui/Section'
+import Reveal from '../../components/ui/Reveal'
+import { Pill } from '../../components/ui/Tag'
+import { skills } from '../../data'
 
 export default function Skills() {
   return (
@@ -9,7 +9,7 @@ export default function Skills() {
       <div className="flex flex-col gap-6">
         {skills.map((group, i) => (
           <Reveal key={group.category} delay={i * 60} className="grid gap-3 md:grid-cols-[200px_1fr] md:gap-6">
-            <h3 className="border-b-2 border-line pb-2 font-serif text-[0.95rem] font-semibold text-ink md:border-r-2 md:border-b-0 md:pt-1 md:pr-6 md:pb-0">
+            <h3 className="border-b border-line pb-2 font-serif text-[0.9rem] text-ink md:border-r md:border-b-0 md:pt-1 md:pr-6 md:pb-0">
               {group.category}
             </h3>
             <div className="flex flex-wrap gap-2">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../data'
+import { profile } from '../../data'
+import ThemeToggle from './ThemeToggle'
 
 const links = [
   ['about', 'About'],
@@ -11,7 +12,7 @@ const links = [
   ['contact', 'Contact'],
 ]
 
-export default function Nav() {
+export default function Nav({ dark, onToggleTheme }) {
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
@@ -38,18 +39,19 @@ export default function Nav() {
   return (
     <>
       <div
-        className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-navy to-gold"
+        className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-navy via-navy-light to-gold"
         style={{ transform: `scaleX(${progress})` }}
       />
-      <nav className="fixed inset-x-0 top-[3px] z-40 border-b border-line bg-cream/90 backdrop-blur-md">
+      <nav aria-label="Primary" className="fixed inset-x-0 top-[3px] z-40 border-b border-line bg-cream/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-[6vw] xl:px-0">
-          <a href="#top" className="font-serif text-lg font-bold text-navy">{profile.name}</a>
+          <a href="#top" className="font-serif text-lg text-ink">{profile.name}<span className="text-gold">.</span></a>
 
-          <ul className="hidden gap-7 lg:flex">
+          <ul className="mx-auto hidden gap-6 lg:flex">
             {links.map(([id, label]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
+                  aria-current={active === id ? 'true' : undefined}
                   className={`border-b-2 pb-0.5 text-[0.76rem] font-medium uppercase tracking-[0.08em] transition-colors ${
                     active === id ? 'border-gold text-navy' : 'border-transparent text-muted hover:text-navy'
                   }`}
@@ -59,6 +61,10 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+
+          <div className="ml-auto mr-2 flex items-center gap-2 lg:ml-0">
+            <ThemeToggle dark={dark} onToggle={onToggleTheme} />
+          </div>
 
           <button
             type="button"

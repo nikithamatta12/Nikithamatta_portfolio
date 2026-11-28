@@ -1,13 +1,14 @@
-import Section from './Section'
-import Reveal from './Reveal'
-import { about, profile, stats } from '../data'
+import Section from '../../components/ui/Section'
+import Reveal from '../../components/ui/Reveal'
+import Icon from '../../components/ui/Icon'
+import CountUp from '../../components/ui/CountUp'
+import { about, profile, stats } from '../../data'
 
 const contacts = [
-  { icon: '📍', label: 'Location', value: profile.location },
-  { icon: '✉️', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
-  { icon: '📱', label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
-  { icon: '🐙', label: 'GitHub', value: profile.githubHandle, href: profile.github },
-  { icon: '💼', label: 'LinkedIn', value: profile.linkedinHandle, href: profile.linkedin },
+  { icon: 'pin', label: 'Location', value: profile.location },
+  { icon: 'mail', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  { icon: 'github', label: 'GitHub', value: profile.githubHandle, href: profile.github },
+  { icon: 'linkedin', label: 'LinkedIn', value: profile.linkedinHandle, href: profile.linkedin },
 ]
 
 export default function About() {
@@ -20,8 +21,8 @@ export default function About() {
           ))}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-xl border border-line bg-white p-4 text-center">
-                <div className="font-serif text-2xl font-bold text-navy">{s.value}</div>
+              <div key={s.label} className="panel p-4 text-center">
+                <div className="font-serif text-2xl text-navy"><CountUp value={s.value} /></div>
                 <div className="mt-1 text-[0.7rem] uppercase tracking-wider text-muted">{s.label}</div>
               </div>
             ))}
@@ -31,8 +32,8 @@ export default function About() {
           {contacts.map((c) => {
             const external = c.href?.startsWith('http')
             return (
-              <div key={c.label} className="flex items-center gap-4 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-navy hover:shadow-sm">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-tint">{c.icon}</div>
+              <div key={c.label} className="flex items-center gap-4 panel panel-hover !rounded-xl px-4 py-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-tint text-navy"><Icon name={c.icon} /></div>
                 <div className="min-w-0">
                   <div className="text-[0.7rem] uppercase tracking-wider text-muted">{c.label}</div>
                   {c.href ? (

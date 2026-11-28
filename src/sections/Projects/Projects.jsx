@@ -1,8 +1,8 @@
-import Section from './Section'
-import Reveal from './Reveal'
-import { StackTag, Bullets } from './Tag'
+import Section from '../../components/ui/Section'
+import Reveal from '../../components/ui/Reveal'
+import { StackTag, Bullets } from '../../components/ui/Tag'
 import { VoiceVisual, RagVisual } from './ProjectVisuals'
-import { projects } from '../data'
+import { projects } from '../../data'
 
 const visuals = { voice: VoiceVisual, rag: RagVisual }
 
@@ -13,14 +13,14 @@ export default function Projects() {
         {projects.map((p) => {
           const Visual = visuals[p.id]
           return (
-            <Reveal key={p.id} as="article" className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
+            <Reveal key={p.id} as="article" className="panel panel-hover overflow-hidden">
               <Visual />
               <div className="p-5 sm:px-9 sm:py-8">
                 <div className="mb-3 flex flex-wrap items-center gap-3">
                   <span className="font-mono text-[0.72rem] tracking-wider text-muted">{p.date}</span>
                   <span className="rounded-full border border-gold-light bg-gold-tint px-2.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wider text-gold">{p.badge}</span>
                 </div>
-                <h3 className="mb-4 font-serif text-xl font-bold tracking-tight text-ink sm:text-2xl">{p.title}</h3>
+                <h3 className="mb-4 font-serif text-lg text-ink sm:text-xl">{p.title}</h3>
                 <Bullets items={p.points} className="mb-6" />
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-1.5">
