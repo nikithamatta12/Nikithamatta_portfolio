@@ -48,6 +48,13 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={100}>
+          <h3 className="mb-2 font-serif text-3xl leading-tight text-ink sm:text-4xl">
+            Let’s work{' '}
+            <span className="bg-gradient-to-r from-navy to-navy-light bg-clip-text text-transparent">together</span>
+          </h3>
+          <p className="mb-6 max-w-lg text-muted">
+            Have a role or project in mind? Drop your email and a short message below, and I’ll get back to you personally.
+          </p>
           <ContactForm />
         </Reveal>
       </div>
