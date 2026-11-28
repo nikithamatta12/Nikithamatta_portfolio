@@ -13,7 +13,7 @@ export default function Typewriter({ words }) {
       else if (!del) setDel(true)
       else if (n > 0) setN(n - 1)
       else { setDel(false); setI((i + 1) % words.length) }
-    }, !del && n === w.length ? 1400 : del ? 40 : 85)
+    }, !del && n === w.length ? 800 : del ? 22 : 45)
     return () => clearTimeout(t)
   }, [n, del, i, words])
 
