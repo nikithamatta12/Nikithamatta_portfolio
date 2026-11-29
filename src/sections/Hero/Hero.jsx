@@ -26,13 +26,16 @@ export default function Hero() {
             ))}
           </div>
           <p className="mb-6 max-w-[500px] leading-relaxed text-muted">{profile.tagline}</p>
-          <p className="mb-9 inline-flex items-center gap-2 panel !rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-ink">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Currently: Backend Developer Intern @ Pranaga Solutions
-          </p>
+          <div className="mb-9 flex flex-col items-start gap-2">
+            <p className="inline-flex items-center gap-2 panel !rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-ink">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span><strong className="font-semibold">Open to work</strong> · {profile.openTo}</span>
+            </p>
+            <p className="pl-1 text-[0.8rem] text-muted">Currently: Backend Developer Intern @ Pranaga Solutions</p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary"><Icon name="mail" size={16} /> Get In Touch</a>
             <a href="#projects" className="btn-ghost">View Work</a>

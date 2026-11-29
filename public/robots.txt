@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nikithamatta12.github.io/Nikithamatta_portfolio/sitemap.xml
